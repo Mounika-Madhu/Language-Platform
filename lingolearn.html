@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaLearn | Language Learning Platform</title>
+  <style>
+    /* Google Font (Poppins) - lightweight import */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    :root{
+      --bg: #f7fbff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --brand-1: #0077b6; /* primary */
+      --brand-2: #00b4d8; /* secondary */
+      --accent: #ffd166;
+      --deep: #023047;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg), #eef8ff 60%);
+      color: #0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.5;
+    }
+
+    a{color:inherit}
+
+    /* Page container helpers */
+    .wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+
+    /* NAVBAR */
+    nav{
+      background: linear-gradient(90deg,var(--brand-1),var(--brand-2));
+      color:white;
+      position:sticky;top:0;z-index:100;
+      box-shadow:0 6px 18px rgba(2,6,23,0.08);
+      backdrop-filter:blur(6px);
+    }
+
+    nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 0}
+    .logo{font-weight:700;font-size:1.25rem;cursor:pointer;letter-spacing:0.2px}
+    .logo:hover{opacity:0.95}
+
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;padding:0.45rem 0.6rem;border-radius:8px;font-weight:500;transition:all .18s}
+    nav a:hover{background:rgba(255,255,255,0.08);transform:translateY(-2px)}
+
+  /* Special nav button for achievements */
+  .achieve-btn{background:rgba(255,209,102,0.12);padding:0.45rem 0.8rem;border-radius:10px;color:#061321;font-weight:700}
+  .achieve-btn:hover{background:rgba(255,209,102,0.18);transform:translateY(-2px)}
+
+    /* Dropdown */
+    .dropdown-content{display:none;position:absolute;top:110%;left:0;background:var(--card);color:var(--deep);min-width:180px;border-radius:10px;padding:6px;box-shadow:0 8px 30px rgba(2,6,23,0.12)}
+    .dropdown-content a{display:block;padding:0.6rem 0.9rem;color:var(--brand-1);border-radius:6px}
+    nav li{position:relative}
+    nav li:hover .dropdown-content{display:block}
+
+    /* HERO */
+    .hero{padding:4.25rem 0;text-align:center;color:#fff;background:linear-gradient(120deg,var(--brand-1),var(--brand-2));border-bottom-left-radius:28px;border-bottom-right-radius:28px}
+    .hero .wrap{display:flex;flex-direction:column;align-items:center;gap:0.75rem}
+    .hero h1{font-size:2.4rem;font-weight:700;line-height:1.05;margin-bottom:0.2rem}
+    .hero p{max-width:720px;margin:0 auto;font-weight:400;opacity:0.95;text-align:center}
+
+    .hero button{margin-top:1.25rem;padding:0.78rem 1.6rem;background:var(--accent);color:#0b1220;border:none;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,209,102,0.18);transition:transform .15s ease,box-shadow .15s}
+    .hero button:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(255,209,102,0.22)}
+
+    /* LANGUAGES */
+    .languages{padding:3.75rem 0}
+    .languages h2{font-size:1.6rem;color:var(--deep);margin-bottom:1.25rem}
+    .card-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.35rem}
+
+    .card{background:var(--card);border-radius:14px;padding:1.35rem;box-shadow:0 8px 28px rgba(12,24,48,0.06);transition:transform .28s ease,box-shadow .28s;display:flex;flex-direction:column;align-items:flex-start;gap:0.6rem}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 48px rgba(12,24,48,0.12)}
+    .card img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,0,0,0.04)}
+    .card h3{color:var(--brand-1);margin:0;font-size:1.05rem}
+    .card p{color:var(--muted);font-size:0.95rem;margin:0}
+
+    .card button{margin-top:0.6rem;padding:0.55rem 1rem;background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(0,123,183,0.12)}
+    .card button:hover{filter:brightness(1.02);transform:translateY(-2px)}
+
+    /* Testimonials */
+    .testimonials{background:transparent;padding:3rem 0}
+    .testimonial{max-width:800px;margin:0 auto;font-style:italic;color:var(--muted)}
+
+    /* Footer */
+    footer{background:linear-gradient(90deg,#021827 0%, #042f3b 100%);color:#dbeafe;padding:2rem 0;text-align:center}
+    footer a{color:var(--accent);text-decoration:none}
+
+    /* Modal */
+    .modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;padding:1rem}
+    .modal-content{background:linear-gradient(180deg,rgba(255,255,255,0.98),#fff);padding:1.25rem;border-radius:12px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(2,6,23,0.25);position:relative}
+    .modal-content input{width:100%;padding:0.85rem;border-radius:8px;border:1px solid #e6eef6;margin-top:0.6rem}
+    .modal-content input:focus{outline:none;border-color:var(--brand-1);box-shadow:0 6px 18px rgba(0,119,182,0.08)}
+    .modal-content button{width:100%;margin-top:0.9rem;padding:0.85rem;border-radius:10px;border:0;background:linear-gradient(90deg,var(--brand-1),var(--brand-2));color:#fff;font-weight:700}
+    .close-btn{position:absolute;top:10px;right:12px;color:var(--brand-1);font-weight:700;cursor:pointer}
+
+    /* Quiz fullscreen styles */
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .quiz-fullscreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 2rem;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .quiz-header {
+      max-width: 1000px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      animation: slideIn 0.6s ease-out;
+    }
+
+    .quiz-progress {
+      width: 100%;
+      max-width: 600px;
+      height: 10px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 99px;
+      margin: 1.5rem auto;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(59,130,246,0.3);
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.95);
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      animation: slideIn 0.5s ease-out;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .quiz-question {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 2rem;
+      line-height: 1.4;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    .quiz-option {
+      padding: 1.2rem 1.8rem;
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .quiz-option:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .quiz-option:hover {
+      border-color: #3b82f6;
+      background: #f8fafc;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .quiz-option:hover:before {
+      transform: translateX(100%);
+    }
+
+    .quiz-option.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      animation: pulse 0.5s ease-out;
+    }
+
+    .quiz-option.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid rgba(226,232,240,0.5);
+    }
+
+    .quiz-score {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quiz-score:before {
+      content: '📝';
+      font-size: 1.4rem;
+    }
+
+    .quiz-next {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+    }
+
+    .quiz-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(37,99,235,0.3);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    .quiz-topics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    .quiz-topic {
+      background: rgba(255,255,255,0.95);
+      padding: 1.8rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      animation: slideIn 0.5s ease-out;
+    }
+
+    .quiz-topic:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    .quiz-topic h3 {
+      color: #1e293b;
+      margin: 0 0 0.8rem;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quiz-topic h3:before {
+      content: '🎯';
+      font-size: 1.4rem;
+    }
+
+    .quiz-topic-progress {
+      width: 100%;
+      height: 8px;
+      background: rgba(226,232,240,0.5);
+      border-radius: 99px;
+      margin-top: 1.2rem;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .quiz-topic-progress div {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 99px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(59,130,246,0.3);
+    }
+
+    /* small helpers and focus states */
+    button:focus,a:focus,input:focus{outline:3px solid rgba(0,123,183,0.08);outline-offset:2px}
+
+    /* Responsive */
+    @media (min-width:960px){
+      .hero{padding:6rem 0}
+      .hero h1{font-size:3rem}
+    }
+
+    @media (max-width:700px){
+      nav .wrap{padding:0.6rem 0}
+      nav ul{gap:0.5rem;flex-wrap:wrap}
+      .hero h1{font-size:1.6rem}
+      .card{padding:1rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo" onclick="navigateTo('home')">LinguaLearn</div>
+    <ul>
+      <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+      <li>
+        <a href="#">Courses ▾</a>
+        <div class="dropdown-content">
+          <a href="#" onclick="openQuiz('english'); return false;">🇬🇧 English</a>
+          <a href="#" onclick="openQuiz('spanish'); return false;">🇪🇸 Spanish</a>
+          <a href="#" onclick="openQuiz('french'); return false;">🇫🇷 French</a>
+          <a href="#" onclick="openQuiz('korean'); return false;">🇰🇷 Korean</a>
+          <a href="#" onclick="openQuiz('german'); return false;">🇩🇪 German</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="navigateTo('about')">About</a></li>
+      <li><a href="#" onclick="openModal('loginModal')">Login</a></li>
+      <li><a href="#" onclick="openModal('signupModal')">Sign Up</a></li>
+      <li><a href="#" class="achieve-btn" onclick="openModal('achievementsModal')">Daily Achievements</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Learn Languages the Smart Way!</h1>
+    <p>Master new languages with interactive lessons, quizzes, and pronunciation practice. Start your journey today!</p>
+    <button onclick="scrollToLanguages()">Get Started</button>
+  </section>
+
+  <!-- Language Cards -->
+  <section class="languages" id="languages">
+    <h2>Available Languages</h2>
+    <div class="card-container">
+      <div class="card" id="english">
+        <img src="https://flagcdn.com/w80/gb.png" alt="English Flag">
+        <h3>English</h3>
+        <p>Improve grammar, vocabulary, and speaking fluency.</p>
+        <button data-lang="english">Start Learning</button>
+      </div>
+
+      <div class="card" id="spanish">
+        <img src="https://flagcdn.com/w80/es.png" alt="Spanish Flag">
+        <h3>Spanish</h3>
+        <p>Explore the language of culture, travel, and connection.</p>
+        <button data-lang="spanish">Start Learning</button>
+      </div>
+
+      <div class="card" id="french">
+        <img src="https://flagcdn.com/w80/fr.png" alt="French Flag">
+        <h3>French</h3>
+        <p>Speak the language of art, food, and romance.</p>
+        <button data-lang="french">Start Learning</button>
+      </div>
+
+      <div class="card" id="korean">
+        <img src="https://flagcdn.com/w80/kr.png" alt="Korean Flag">
+        <h3>Korean</h3>
+        <p>Learn to read, write, and converse in Hangul.</p>
+        <button data-lang="korean">Start Learning</button>
+      </div>
+
+      <div class="card" id="german">
+        <img src="https://flagcdn.com/w80/de.png" alt="German Flag">
+        <h3>German</h3>
+        <p>Build strong foundations in Europe's most spoken language.</p>
+        <button data-lang="german">Start Learning</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="about">
+    <h2>What Our Learners Say</h2>
+    <p class="testimonial">“LinguaLearn made learning French so fun! The interactive quizzes and speaking practice helped me gain confidence.” – Priya R.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 LinguaLearn | Designed by You 💻</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Contact Us</a></p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Login</h2>
+      <input type="text" placeholder="Username or Email" />
+      <input type="password" placeholder="Password" />
+      <button>Login</button>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('signupModal')">&times;</span>
+      <h2>Sign Up</h2>
+      <input type="text" placeholder="Full Name" />
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <input type="password" placeholder="Confirm Password" />
+      <button>Register</button>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div class="modal" id="achievementsModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('achievementsModal')">&times;</span>
+      <h2>Daily Achievements</h2>
+      <p style="color:var(--muted);margin-top:0.25rem">Track your daily streaks and small wins.</p>
+      <ul style="text-align:left;margin:1rem 0 0 0;padding-left:1.1rem;color:var(--deep);">
+        <li>🔥 5-day learning streak</li>
+        <li>✅ Completed "Basic Phrases" lesson</li>
+        <li>🎯 80% on today's quiz</li>
+      </ul>
+      <div style="margin-top:1rem;display:flex;gap:0.6rem;">
+        <button onclick="closeModal('achievementsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Courses Modal -->
+  <div class="modal" id="coursesModal">
+    <div class="modal-content" id="coursesContent">
+      <span class="close-btn" onclick="closeModal('coursesModal')">&times;</span>
+      <h2 id="coursesTitle">Courses</h2>
+      <p id="coursesDesc" style="color:var(--muted);margin-top:0.25rem"></p>
+      <ul id="coursesList" style="text-align:left;margin:1rem 0 0 0;padding-left:1.1rem;color:var(--deep);"></ul>
+      <div style="margin-top:1rem;display:flex;gap:0.6rem;">
+        <button id="startQuizFromCourses">Start Quiz</button>
+        <button onclick="closeModal('coursesModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div class="modal" id="quizModal">
+    <div class="modal-content" id="quizContent">
+      <span class="close-btn" onclick="closeModal('quizModal')">&times;</span>
+      <h2 id="quizTitle">Quiz</h2>
+      <div id="quizBody" style="margin-top:0.6rem;color:var(--deep);"></div>
+      <div id="quizActions" style="margin-top:1rem;display:flex;gap:0.6rem;align-items:center"></div>
+    </div>
+  </div>
+
+  <script>
+    function navigateTo(section) {
+      const el = document.getElementById(section);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert(section.charAt(0).toUpperCase() + section.slice(1) + " page coming soon!");
+      }
+    }
+
+    function scrollToLanguages() {
+      document.getElementById("languages").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Course buttons
+    const buttons = document.querySelectorAll(".card button");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        alert("Coming soon! Your selected course will open shortly.");
+      });
+    });
+
+    // Modal logic
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    window.onclick = function(e) {
+      const modals = document.querySelectorAll(".modal");
+      modals.forEach(modal => {
+        if (e.target === modal) modal.style.display = "none";
+      });
+    };
+
+    /* --- Simple course & quiz data --- */
+    const COURSE_DATA = {
+      english: {
+        title: 'English Courses',
+        desc: 'From basics to advanced grammar and speaking practice.',
+        courses: ['Basic Phrases', 'Grammar Foundations', 'Conversational English']
+      },
+      spanish: {
+        title: 'Spanish Courses',
+        desc: 'Useful courses for travel, conversation and grammar.',
+        courses: ['Intro to Spanish', 'Travel Spanish', 'Spanish Verbs']
+      },
+      french: {
+        title: 'French Courses',
+        desc: 'Learn pronunciation, structure and culture.',
+        courses: ['Bonjour Basics', 'French Grammar', 'Everyday French']
+      },
+      korean: {
+        title: 'Korean Courses',
+        desc: 'Learn Hangul, vocabulary and practical phrases.',
+        courses: ['Hangul 101', 'Korean for Tourists', 'K-Drama Phrases']
+      },
+      german: {
+        title: 'German Courses',
+        desc: 'Start with essentials and grow your vocabulary.',
+        courses: ['German Alphabet', 'Basic Sentences', 'Travel German']
+      }
+    };
+
+    const QUIZ_DATA = {
+      english: [
+        {q:'Select the correct indefinite article: "___ apple"', choices:['a','an','the'], a:1},
+        {q:'Choose the past tense of "go"', choices:['goed','went','gone'], a:1}
+      ],
+      spanish: [
+        {q:'How do you say "hello" in Spanish?', choices:['Hola','Bonjour','Ciao'], a:0},
+        {q:'What is the Spanish word for "thank you"?', choices:['Merci','Gracias','Danke'], a:1}
+      ],
+      french: [
+        {q:'How do you say "thank you" in French?', choices:['Gracias','Danke','Merci'], a:2},
+        {q:'The French definite article for feminine nouns is', choices:['le','la','les'], a:1}
+      ],
+      korean: [
+        {q:'Which script is used to write Korean?', choices:['Hangul','Kana','Hiragana'], a:0},
+        {q:'How do you say "thank you" (informal) in Korean?', choices:['Arigato','Kamsahamnida','Gamsahabnida'], a:2}
+      ],
+      german: [
+        {q:'Which word means "hello" in German?', choices:['Hallo','Salut','Ciao'], a:0},
+        {q:'What is the German article for neuter nouns?', choices:['der','die','das'], a:2}
+      ]
+    };
+
+    /* --- Helpers to open courses and quizzes --- */
+    function openCourses(lang){
+      const data = COURSE_DATA[lang];
+      if(!data) return alert('Courses coming soon for ' + lang);
+      document.getElementById('coursesTitle').textContent = data.title;
+      document.getElementById('coursesDesc').textContent = data.desc;
+      const list = document.getElementById('coursesList');
+      list.innerHTML = '';
+      data.courses.forEach(c=>{
+        const li = document.createElement('li');
+        li.textContent = '• ' + c;
+        list.appendChild(li);
+      });
+      document.getElementById('startQuizFromCourses').onclick = ()=>{ closeModal('coursesModal'); openQuiz(lang); };
+      openModal('coursesModal');
+    }
+
+    function openQuiz(lang){
+      const questions = QUIZ_DATA[lang];
+      if(!questions) return alert('Quiz not ready for ' + lang);
+      
+      // Create full-page quiz view
+      const quizView = document.createElement('div');
+      quizView.className = 'quiz-fullscreen';
+      
+      const topics = {
+        'Basics': { progress: 0, total: 5 },
+        'Grammar': { progress: 0, total: 10 },
+        'Vocabulary': { progress: 0, total: 8 },
+        'Pronunciation': { progress: 0, total: 6 }
+      };
+
+      let currentQuestion = 0;
+      let score = 0;
+
+      function renderQuizContent() {
+        const progress = ((currentQuestion) / questions.length) * 100;
+        
+        quizView.innerHTML = `
+          <div class="quiz-header">
+            <h1 style="color:var(--deep);font-size:2rem;margin:0">${lang.charAt(0).toUpperCase() + lang.slice(1)} Language Quiz</h1>
+            <p style="color:var(--muted);margin-top:0.5rem">Test your knowledge and track your progress</p>
+            <div class="quiz-progress">
+              <div class="quiz-progress-bar" style="width:${progress}%"></div>
+            </div>
+          </div>
+
+          ${currentQuestion < questions.length ? `
+            <div class="quiz-container">
+              <div class="quiz-question">${questions[currentQuestion].q}</div>
+              <div class="quiz-options">
+                ${questions[currentQuestion].choices.map((choice, i) => `
+                  <button class="quiz-option" onclick="handleAnswer(${i})">${choice}</button>
+                `).join('')}
+              </div>
+              <div class="quiz-footer">
+                <div class="quiz-score">Question ${currentQuestion + 1} of ${questions.length}</div>
+              </div>
+            </div>
+
+            <div class="quiz-topics">
+              ${Object.entries(topics).map(([topic, data]) => `
+                <div class="quiz-topic">
+                  <h3>${topic}</h3>
+                  <p style="color:var(--muted);margin:0;font-size:0.9rem">${data.progress} of ${data.total} completed</p>
+                  <div class="quiz-topic-progress">
+                    <div style="width:${(data.progress/data.total)*100}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="quiz-container" style="text-align:center">
+              <h2 style="color:var(--deep);margin:0 0 1rem">Quiz Complete!</h2>
+              <p style="font-size:1.2rem;color:var(--muted)">You scored</p>
+              <div style="font-size:3rem;font-weight:700;color:var(--brand-1);margin:1rem 0">
+                ${score} / ${questions.length}
+              </div>
+              <p style="color:var(--muted)">
+                ${score === questions.length ? 'Perfect score! Amazing work! 🎉' : 
+                  score >= questions.length/2 ? 'Good job! Keep practicing! 👏' : 
+                  'Keep learning! You\'ll improve! 💪'}
+              </p>
+              <button class="quiz-next" onclick="closeQuiz()">Back to Courses</button>
+            </div>
+          `}
+        `;
+
+        document.body.appendChild(quizView);
+      }
+
+      // Add to window so onclick handlers can access it
+      window.handleAnswer = function(choiceIdx) {
+        const options = document.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.style.pointerEvents = 'none');
+        
+        const correct = choiceIdx === questions[currentQuestion].a;
+        if(correct) score++;
+        
+        options[choiceIdx].classList.add(correct ? 'correct' : 'wrong');
+        if(!correct) options[questions[currentQuestion].a].classList.add('correct');
+        
+        setTimeout(() => {
+          currentQuestion++;
+          renderQuizContent();
+        }, 1500);
+      };
+
+      window.closeQuiz = function() {
+        document.body.removeChild(quizView);
+        delete window.handleAnswer;
+        delete window.closeQuiz;
+      };
+
+      renderQuizContent();
+    }
+
+    // wire Start Learning buttons to open courses modal
+    document.querySelectorAll('.card button[data-lang]').forEach(b=>{
+      b.addEventListener('click', ()=>{ openCourses(b.dataset.lang); });
+    });
+  </script>
+</body>
+</html>
